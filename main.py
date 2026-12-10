@@ -11,6 +11,8 @@ JOKE = "My robot vacuum has started charging me rent \u2014 apparently I'm just 
 
 
 def main() -> None:
+    # Gate: one single line, 1-240 characters, not only whitespace.
+    assert "\n" not in JOKE and 1 <= len(JOKE) <= 240 and JOKE.strip()
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(JOKE + "\n", encoding="utf-8")
